@@ -2,13 +2,16 @@
 
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Auth;
-use App\Http\Controllers\ResidentController;
-use App\Http\Controllers\BarangayController;
-use App\Http\Controllers\TownController;
-use App\Http\Controllers\PurokController;
-use App\Http\Controllers\UserController;
-use App\Http\Controllers\CertificateController;
-use App\Http\Controllers\ProfileController;
+use App\Livewire\Residents\ResidentIndex;
+use App\Livewire\Residents\ResidentCreate;
+use App\Livewire\Residents\ResidentEdit;
+use App\Livewire\Barangays\BarangayIndex;
+use App\Livewire\Towns\TownIndex;
+use App\Livewire\Puroks\PurokIndex;
+use App\Livewire\Users\UserIndex;
+use App\Livewire\Certificates\CertificateIndex;
+use App\Livewire\Certificates\CertificateCreate;
+use App\Livewire\Profile\ProfileEdit;
 use App\Models\ActivityLog;
 
 // Redirect home to login
@@ -23,7 +26,7 @@ Route::view('/dashboard', 'dashboard')
 
 // Profile Settings
 Route::middleware(['auth'])->group(function () {
-    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
+    Route::get('/profile', ProfileEdit::class)->name('profile.edit');
 });
 
 // Logout
@@ -34,10 +37,12 @@ Route::post('/logout', function () {
 
 // Authenticated user access
 Route::middleware(['auth'])->group(function () {
-    Route::resource('residents', ResidentController::class)->except(['show', 'destroy']);
-    Route::delete('/residents/{resident}', [ResidentController::class, 'archive'])->name('residents.archive');
+    Route::get('/residents', ResidentIndex::class)->name('residents.index');
+    Route::get('/residents/create', ResidentCreate::class)->name('residents.create');
+    Route::get('/residents/{resident}/edit', ResidentEdit::class)->name('residents.edit');
 
-    Route::resource('certificates', CertificateController::class)->only(['index', 'create', 'store']);
+    Route::get('/certificates', CertificateIndex::class)->name('certificates.index');
+    Route::get('/certificates/create', CertificateCreate::class)->name('certificates.create');
 
     Route::get('/activity-logs', function () {
         $logs = ActivityLog::with('user')->latest()->paginate(30);
@@ -47,8 +52,8 @@ Route::middleware(['auth'])->group(function () {
 
 // Admin & SSA routes
 Route::middleware(['auth', 'role:System Super Admin,Admin'])->group(function () {
-    Route::resource('towns', TownController::class)->except(['show', 'destroy']);
-    Route::resource('barangays', BarangayController::class)->except(['show', 'destroy']);
-    Route::resource('puroks', PurokController::class)->except(['show', 'destroy']);
-    Route::resource('users', UserController::class)->except(['show', 'destroy']);
+    Route::get('/towns', TownIndex::class)->name('towns.index');
+    Route::get('/barangays', BarangayIndex::class)->name('barangays.index');
+    Route::get('/puroks', PurokIndex::class)->name('puroks.index');
+    Route::get('/users', UserIndex::class)->name('users.index');
 });
