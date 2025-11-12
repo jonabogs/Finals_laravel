@@ -1,0 +1,6 @@
+ <?php $__env->startSection('content'); ?>
+<div class="flex justify-between mb-4"><h1 class="text-2xl">Users</h1><a href="<?php echo e(route('users.create')); ?>" class="px-4 py-2 bg-blue-600 text-white rounded">Add User</a></div>
+<table class="w-full bg-white rounded shadow"><thead class="bg-gray-100"><tr><th>Name</th><th>Email</th><th>Role</th></tr></thead><tbody><?php $__currentLoopData = $users; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $u): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?><tr class="border-t"><td class="p-2"><?php echo e($u->name); ?></td><td class="p-2"><?php echo e($u->email); ?></td><td class="p-2"><?php echo e($u->role->name ?? '-'); ?></td></tr><?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?></tbody></table><div class="mt-4"><?php echo e($users->links()); ?></div>
+<?php $__env->stopSection(); ?>
+
+<?php echo $__env->make('layouts.app', array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?><?php /**PATH C:\Users\johnn\bri_system\resources\views/users/index.blade.php ENDPATH**/ ?>

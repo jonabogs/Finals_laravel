@@ -1,0 +1,6 @@
+ <?php $__env->startSection('content'); ?>
+<div class="bg-white p-6 rounded shadow"><h1 class="text-2xl mb-4">Activity Logs</h1>
+<table class="w-full"><thead><tr><th>User</th><th>Action</th><th>Details</th><th>Date</th></tr></thead><tbody><?php $__currentLoopData = $logs; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $l): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?><tr class="border-t"><td class="p-2"><?php echo e($l->user->name); ?></td><td class="p-2"><?php echo e($l->action); ?></td><td class="p-2"><?php echo e(Str::limit($l->details,80)); ?></td><td class="p-2"><?php echo e($l->created_at); ?></td></tr><?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?></tbody></table><div class="mt-4"><?php echo e($logs->links()); ?></div></div>
+<?php $__env->stopSection(); ?>
+
+<?php echo $__env->make('layouts.app', array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?><?php /**PATH C:\Users\johnn\bri_system\resources\views/activity_logs/index.blade.php ENDPATH**/ ?>

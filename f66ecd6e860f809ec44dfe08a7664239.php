@@ -1,0 +1,6 @@
+ <?php $__env->startSection('content'); ?>
+<div class="flex justify-between mb-4"><h1 class="text-2xl">Certificates</h1><a href="<?php echo e(route('certificates.create')); ?>" class="px-4 py-2 bg-blue-600 text-white rounded">Issue</a></div>
+<table class="w-full bg-white rounded shadow"><thead class="bg-gray-100"><tr><th>Resident</th><th>Type</th><th>Issued By</th><th>Date</th></tr></thead><tbody><?php $__currentLoopData = $certs; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $c): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?><tr class="border-t"><td class="p-2"><?php echo e($c->resident->last_name); ?>, <?php echo e($c->resident->first_name); ?></td><td class="p-2"><?php echo e($c->type); ?></td><td class="p-2"><?php echo e($c->issuer->name ?? '-'); ?></td><td class="p-2"><?php echo e($c->issued_date); ?></td></tr><?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?></tbody></table><div class="mt-4"><?php echo e($certs->links()); ?></div>
+<?php $__env->stopSection(); ?>
+
+<?php echo $__env->make('layouts.app', array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?><?php /**PATH C:\Users\johnn\bri_system\resources\views/certificates/index.blade.php ENDPATH**/ ?>
